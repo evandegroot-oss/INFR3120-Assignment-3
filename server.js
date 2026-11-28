@@ -5,8 +5,11 @@
  */
 
 let app = require('./app');
+
+// Initialize the MongoDB connection using the Mongoose configuration file.
 let configureMongoose = require('./config/mongoose');
 configureMongoose();
+
 let debug = require('debug')('infr3120-assignment-3:server');
 let http = require('http');
 

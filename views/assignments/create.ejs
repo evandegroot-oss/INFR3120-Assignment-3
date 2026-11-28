@@ -5,16 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
 
+    <!-- Load Bootstrap, Font Awesome icons, and the website's custom CSS. -->
     <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="/content/app.css">
 </head>
 <body>
 
+    <!-- Include the shared navigation header. -->
     <%- include('../partials/header') %>
 
     <main class="container my-5">
 
+        <!-- Page heading and instructions for creating a new assignment. -->
         <div class="mb-4">
             <h1>Create Assignment</h1>
             <p class="text-muted">Enter the details for your new assignment.</p>
@@ -23,32 +26,38 @@
         <div class="card shadow-sm">
             <div class="card-body p-4">
 
+                <!-- Form submits the new assignment information to the create route using POST. -->
                 <form action="/assignments/create" method="POST">
 
+                    <!-- Input field for the assignment name. -->
                     <div class="mb-3">
                         <label for="assignmentName" class="form-label">Assignment Name</label>
                         <input type="text" class="form-control" id="assignmentName"
                             name="assignmentName" required>
                     </div>
 
+                    <!-- Input field for the course associated with the assignment. -->
                     <div class="mb-3">
                         <label for="course" class="form-label">Course</label>
                         <input type="text" class="form-control" id="course"
                             name="course" required>
                     </div>
 
+                    <!-- Text area for providing additional assignment details. -->
                     <div class="mb-3">
                         <label for="description" class="form-label">Description</label>
                         <textarea class="form-control" id="description"
                             name="description" rows="4" required></textarea>
                     </div>
 
+                    <!-- Date input for selecting the assignment deadline. -->
                     <div class="mb-3">
                         <label for="dueDate" class="form-label">Due Date</label>
                         <input type="date" class="form-control" id="dueDate"
                             name="dueDate" required>
                     </div>
 
+                    <!-- Dropdown menu for selecting the current assignment status. -->
                     <div class="mb-4">
                         <label for="status" class="form-label">Status</label>
                         <select class="form-select" id="status" name="status">
@@ -58,10 +67,12 @@
                         </select>
                     </div>
 
+                    <!-- Submit the form to save the new assignment. -->
                     <button type="submit" class="btn btn-primary">
                         <i class="fa-solid fa-floppy-disk"></i> Save Assignment
                     </button>
 
+                    <!-- Return to the assignments list without submitting the form. -->
                     <a href="/assignments" class="btn btn-secondary">
                         Cancel
                     </a>
@@ -73,8 +84,10 @@
 
     </main>
 
+    <!-- Include the shared footer. -->
     <%- include('../partials/footer') %>
 
+    <!-- Load the Bootstrap JavaScript bundle. -->
     <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

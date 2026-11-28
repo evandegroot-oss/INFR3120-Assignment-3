@@ -5,16 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
 
+    <!-- Load Bootstrap, Font Awesome icons, and the website's custom CSS. -->
     <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="/content/app.css">
 </head>
 <body>
 
+    <!-- Include the shared navigation header. -->
     <%- include('../partials/header') %>
 
     <main class="container my-5">
 
+        <!-- Page heading and instructions for editing an existing assignment. -->
         <div class="mb-4">
             <h1>Edit Assignment</h1>
             <p class="text-muted">Update the details of your assignment.</p>
@@ -23,8 +26,10 @@
         <div class="card shadow-sm">
             <div class="card-body p-4">
 
+                <!-- Form submits the updated assignment information using POST and its MongoDB ID. -->
                 <form action="/assignments/edit/<%= assignment._id %>" method="POST">
 
+                    <!-- Display the existing assignment name in the input field. -->
                     <div class="mb-3">
                         <label for="assignmentName" class="form-label">Assignment Name</label>
                         <input
@@ -36,6 +41,7 @@
                             required>
                     </div>
 
+                    <!-- Display the existing course name. -->
                     <div class="mb-3">
                         <label for="course" class="form-label">Course</label>
                         <input
@@ -47,6 +53,7 @@
                             required>
                     </div>
 
+                    <!-- Display the existing assignment description. -->
                     <div class="mb-3">
                         <label for="description" class="form-label">Description</label>
                         <textarea
@@ -57,6 +64,7 @@
                             required><%= assignment.description %></textarea>
                     </div>
 
+                    <!-- Display the existing due date in the date input format. -->
                     <div class="mb-3">
                         <label for="dueDate" class="form-label">Due Date</label>
                         <input
@@ -68,6 +76,7 @@
                             required>
                     </div>
 
+                    <!-- Dropdown menu with the current assignment status selected. -->
                     <div class="mb-4">
                         <label for="status" class="form-label">Status</label>
                         <select class="form-select" id="status" name="status">
@@ -87,10 +96,12 @@
                         </select>
                     </div>
 
+                    <!-- Submit the form to save the updated assignment information. -->
                     <button type="submit" class="btn btn-primary">
                         <i class="fa-solid fa-floppy-disk"></i> Save Changes
                     </button>
 
+                    <!-- Return to the assignments list without saving changes. -->
                     <a href="/assignments" class="btn btn-secondary">
                         Cancel
                     </a>
@@ -102,8 +113,10 @@
 
     </main>
 
+    <!-- Include the shared footer. -->
     <%- include('../partials/footer') %>
 
+    <!-- Load the Bootstrap JavaScript bundle. -->
     <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

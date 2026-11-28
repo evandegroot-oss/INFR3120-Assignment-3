@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title %></title>
 
+    <!-- Load Bootstrap, Font Awesome icons, and the website's custom CSS. -->
     <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="/content/app.css">
@@ -13,8 +14,10 @@
 
 <body class="d-flex flex-column min-vh-100">
 
+    <!-- Include the shared navigation header. -->
     <%- include('partials/header') %>
 
+    <!-- Main homepage content. Flex-grow keeps the footer at the bottom of the page. -->
     <main class="flex-grow-1">
 
     <div class="container mt-4">
@@ -37,6 +40,7 @@
 
 </main>
 
+    <!-- Include the shared footer used across the website. -->
     <%- include('partials/footer') %>
 
     <script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

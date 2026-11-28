@@ -4,19 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Set the browser tab title using the title passed from the route. -->
     <title><%= title %></title>
 
+    <!-- Load the website's custom CSS stylesheet. -->
     <link rel="stylesheet" href="/content/app.css">
 </head>
 
 <body>
 
+    <!-- Include the shared navigation header. -->
     <%- include('../partials/header') %>
 
+    <!-- Display the content of the current page inside the main layout. -->
     <main>
         <%- body %>
     </main>
 
+    <!-- Include the shared footer. -->
     <%- include('../partials/footer') %>
 
 </body>

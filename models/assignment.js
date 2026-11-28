@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
-
+// Define the structure and validation rules for assignment documents in MongoDB.
 const assignmentSchema = new mongoose.Schema({
-
     assignmentName: {
         type: String,
         required: true
@@ -21,7 +20,7 @@ const assignmentSchema = new mongoose.Schema({
         type: Date,
         required: true
     },
-
+    // Restrict assignment status to three options and set Not Started as the default.
     status: {
         type: String,
         enum: ['Not Started', 'In Progress', 'Completed'],
@@ -29,5 +28,5 @@ const assignmentSchema = new mongoose.Schema({
     }
 
 });
-
+// Export the Assignment model so it can be used in other parts of the application.
 module.exports = mongoose.model('Assignment', assignmentSchema);
